@@ -67,7 +67,9 @@ At the layer level
     6. **X field** : The X field of your graph. It might be empty for a few types.
     7. **Aggregation** : For a few types of charts like bar or pie, you can chose to aggregate the data in
         the graph. There are a few aggregate functions available - average(avg), sum, count, median, stddev, min, max, first, last.
+        Since Lizmap Web Client 3.11, each trace can have its own aggregation, see :ref:`dataviz-traces`.
     8. **Traces** : Depending of the kind of chart, you can add one or many traces : the Y field of your graph.
+        Each trace has its own options, see :ref:`dataviz-traces` below.
     9. Depending of the kind of chart, there is now different options.
     10. **Layout** : The layout can be customized. It must be a JSON dictionary.
         You can read the `documentation of Plotly <https://plotly.com/javascript/reference/layout/>`_ about the layout configuration
@@ -86,6 +88,64 @@ At the layer level
 - .. include:: ../../shared/move_up_down_layer.rst
 - .. include:: ../../shared/field_alias.rst
 
+
+.. _dataviz-traces:
+
+Traces
+^^^^^^
+
+A trace is a series of values in the chart, read from the **Y field**. The table of traces shows the options of each
+trace, and a trace is edited in its own window.
+
+.. image:: /images/dataviz-traces-table.png
+   :align: center
+
+.. image:: /images/dataviz-trace-dialog.png
+   :align: center
+
+Since Lizmap Web Client 3.11, these options are available for each trace. With an older version of Lizmap Web Client,
+the plugin highlights them, and they are not used.
+
+* **Name** : the name of the trace, displayed in the legend and when hovering the chart. If it is empty, the alias of
+  the Y field is used, or its name.
+* **Trace type** : for a **bar** or a **scatter** chart, each trace can be drawn as bars or as a line, to mix both
+  in the same chart. By default, the trace has the type of the chart.
+* **Aggregation** : the aggregate function of the trace, instead of the one of the chart. For instance, the average of
+  the temperatures and the sum of the rain, by day.
+* **Axis** : for a **bar** or a **scatter** chart, the trace can be displayed on the primary axis, on the left, or on
+  a secondary axis, on the right (at the top for a horizontal bar chart). It is useful for values having another unit
+  or another order of magnitude than the other traces.
+* **Reversed axis** : for a **bar** or a **scatter** chart, the values of the axis of the trace increase downwards.
+  For instance, bars of rain hang from the top of the chart, above a line of temperatures.
+* **Unit** : the unit of the values, for instance ``mm`` or ``°C``. It is displayed when hovering the chart, in the
+  legend and in the title of the axis. It is available for the **bar**, **scatter**, **pie**, **polar** and
+  **sunburst** charts.
+* **Color**, **Color field** and **Z field** (for a sunburst chart) are the same as before.
+
+.. tip::
+    In the window of a trace, the plugin suggests the secondary axis when the values of the trace have another order
+    of magnitude than the other traces on the primary axis, for instance a flow in m³/s and some rain in mm.
+    The values are estimated quickly, from a sample of the features for a sum.
+
+    .. image:: /images/dataviz-trace-axis-suggestion.png
+       :align: center
+
+When the chart has several traces, hovering it displays the values of all the traces for the same X value, even
+a line hidden behind a bar. When an axis has a single trace, its title has the color of the trace.
+
+Example: rain and temperatures
+
+
+With a layer of daily weather measures, having the fields ``day``, ``temperature`` and ``rain``:
+
+1. Add a **bar** chart, with ``day`` as the **X field**.
+2. Add a trace for ``temperature``, named ``Temperature``, with the **Scatter** type, the **Average** aggregation,
+   on the **Primary** axis, with the unit ``°C``.
+3. Add a trace for ``rain``, named ``Rain``, with the **Bar** type, the **Sum** aggregation, on the **Secondary**
+   axis, reversed, with the unit ``mm``.
+
+.. image:: /images/dataviz-combined-traces.png
+   :align: center
 
 At the project level
 ^^^^^^^^^^^^^^^^^^^^
@@ -292,7 +352,8 @@ Miscellaneous
 ^^^^^^^^^^^^^
 
 * For **pie chart** : the items in the legend are ordered by X as a default behaviour.
-* QGIS Field **aliases** are used in the tooltip when hovering the bar or pie slices.
+* QGIS Field **aliases** are used in the tooltip when hovering the bar or pie slices, unless the trace has a
+  **name**.
 
 Examples
 --------
